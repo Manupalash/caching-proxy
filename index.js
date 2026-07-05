@@ -5,7 +5,7 @@ import path from "path";
 const CACHE_FILE = path.join(process.cwd(), ".proxy-cache.json");
 
 function loadCache() {
-  if (!fis.exists(CACHE_FILE)) return {};
+  if (!fs.existsSync(CACHE_FILE)) return {};
   try {
     return JSON.parse(fs.readFileSync(CACHE_FILE, "utf8"));
   } catch {
@@ -29,7 +29,7 @@ function parseArgs() {
   const args = process.argv.slice(2);
   const options = {};
   for (let i = 0; i < args.length; i++) {
-    if (args[i] == "--port") options.port = parseInt(args[++i], 10);
+    if (args[i] === "--port") options.port = parseInt(args[++i], 10);
     else if (args[i] === "--origin") options.origin = args[++i];
     else if (args[i] === "--clear-cache") options.clearCache = true;
   }
@@ -54,7 +54,6 @@ const originUrl = options.origin.replace(/\/$/, "");
 const cache = loadCache();
 
 const server = http.createServer((req, res) => {
-  
   if (req.method !== "GET") {
     res.writeHead(405, { "Content-Type": "text/plain" });
     return res.end("Method Not Allowed. This proxy only caches GET requests.");

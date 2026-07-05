@@ -9,5 +9,8 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "bin": {
+    "caching-proxy": "./index.js"
+  }
 }
